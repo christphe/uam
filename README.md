@@ -1,3 +1,8 @@
+**This is an altered version of uam** (branch `project-dam`, used to build Project Dam's Nintendo Switch shaders). It differs from
+[devkitPro/uam](https://github.com/devkitPro/uam) `master` by one change: `glsl_frontend.cpp` resolves Mesa's `STATE_FB_WPOS_Y_TRANSFORM`
+to (1, 0, -1, 0) in the compiler-generated constant buffer. Upstream leaves it 0, so `dFdy`, `dFdyFine`, `dFdyCoarse`, `fwidth`'s y half
+and the y offset of `interpolateAtOffset` all read 0 on deko3d. The fix is cherry-picked from HueponiK/uam, as merged into scarletnx/uam.
+
 # UAM - deko3d shader compiler
 
 ```
